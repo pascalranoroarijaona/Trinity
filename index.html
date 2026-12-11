@@ -13,6 +13,20 @@
         body { font-family: 'Courier New', Courier, monospace; background-color: #0d1117; color: #c9d1d9; max-width: 950px; margin: 40px auto; padding: 20px; line-height: 1.6; }
         .header-logo { text-align: center; border-bottom: 2px solid #30363d; padding-bottom: 20px; margin-bottom: 20px; }
         .header-logo img { max-width: 350px; height: auto; }
+        .header-actions { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 15px; flex-wrap: wrap; }
+        .github-badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; background: #161b22; color: #c9d1d9; border: 1px solid #30363d; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: bold; transition: 0.2s; }
+        .github-badge:hover { border-color: #58a6ff; color: #58a6ff; background: #1f242c; }
+        details.readme-box { margin: 15px auto 0; max-width: 820px; text-align: left; background: #010409; border: 1px solid #30363d; border-radius: 6px; }
+        details.readme-box summary { padding: 10px 16px; cursor: pointer; font-size: 13px; font-weight: bold; color: #79c0ff; list-style: none; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+        details.readme-box summary::-webkit-details-marker { display: none; }
+        details.readme-box summary:hover { background: #161b22; border-radius: 6px; }
+        details.readme-box[open] summary { border-bottom: 1px solid #30363d; border-radius: 6px 6px 0 0; }
+        .readme-content { padding: 18px 22px; font-size: 13px; color: #c9d1d9; line-height: 1.6; }
+        .readme-content h4 { color: #f7931a; margin: 14px 0 6px; font-size: 14px; border-bottom: 1px dashed #30363d; padding-bottom: 4px; }
+        .readme-content h4:first-child { margin-top: 0; }
+        .readme-content ul { margin: 6px 0 12px 18px; padding: 0; }
+        .readme-content li { margin-bottom: 5px; }
+        .readme-content code { background: #161b22; padding: 2px 6px; border-radius: 4px; color: #d2a8ff; font-size: 12px; }
         .tabs { display: flex; border-bottom: 1px solid #30363d; margin-bottom: 20px; }
         .tab { padding: 15px 25px; cursor: pointer; background: #010409; color: #8b949e; border: 1px solid transparent; border-bottom: none; font-weight: bold; font-size: 14px; transition: 0.2s; flex: 1; text-align: center; }
         .tab.active { background: #161b22; color: #58a6ff; border-color: #30363d; border-radius: 6px 6px 0 0; }
@@ -39,7 +53,42 @@
 <body>
 
     <div class="header-logo">
-        <img src="img/dtrinity-logo.png" alt="Trinity - Protocole Cryptographique">
+        <img src="img/trinitymain.jpeg" alt="Trinity - Protocole Cryptographique">
+        
+        <div class="header-actions">
+            <a href="https://github.com/pascalranoroarijaona/Trinity" target="_blank" rel="noopener" class="github-badge">
+                <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+                Code Source &amp; Documentation (GitHub)
+            </a>
+        </div>
+
+        <details class="readme-box">
+            <summary>
+                <span>📖 Mode d'emploi rapide &amp; Architecture Trinity (README)</span>
+                <span style="color:#8b949e; font-size:11px;">Cliquer pour afficher / masquer ▾</span>
+            </summary>
+            <div class="readme-content">
+                <h4>🔱 Les 3 Piliers de la Preuve de Provenance</h4>
+                <ul>
+                    <li><strong>1. Quoi (Intégrité) :</strong> Empreinte cryptographique <code>SHA-256</code> calculée localement dans votre navigateur (aucun fichier n'est envoyé sur un serveur).</li>
+                    <li><strong>2. Qui (Identité) :</strong> Signature Schnorr <code>BIP-340</code> via votre extension Nostr (Alby, nos2x) produisant un certificat <code>.provenance.json</code>.</li>
+                    <li><strong>3. Quand (Temps) :</strong> Ancrage dans la blockchain Bitcoin via <code>OpenTimestamps</code> générant une preuve mathématique <code>.ots</code>.</li>
+                </ul>
+
+                <h4>⚙️ Cycle de Vie d'une Preuve</h4>
+                <ul>
+                    <li><strong>Étape 1 — Scellement :</strong> Sélectionnez votre document, signez avec Nostr et téléchargez le duo <code>.provenance.json</code> + <code>.ots</code>.</li>
+                    <li><strong>Étape 2 — Finalisation (après ~1-2h) :</strong> Une fois le bloc Bitcoin miné, glissez votre <code>.ots</code> dans l'onglet 2 pour fusionner l'arbre de Merkle et le rendre 100% autonome.</li>
+                    <li><strong>Étape 3 — Audit Souverain :</strong> Vérifiez hors-ligne n'importe quel triplet (Document + <code>.json</code> + <code>.ots</code>) sans dépendre d'aucun tiers de confiance.</li>
+                </ul>
+
+                <div style="margin-top: 12px; text-align: right;">
+                    <a href="https://github.com/pascalranoroarijaona/Trinity#readme" target="_blank" rel="noopener" style="color: #58a6ff; text-decoration: none; font-weight: bold;">Lire le README complet sur GitHub →</a>
+                </div>
+            </div>
+        </details>
     </div>
 
     <div class="tabs">
